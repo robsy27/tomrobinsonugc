@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Tom Robinson — UGC Creator | Running, Golf & Travel</title>
-<meta name="description" content="UGC creator in Cheshire, UK making short-form video for running, golf and travel brands. Scripted, filmed and edited solo. Book a 30-minute call.">
+<title>Tom Robinson — UGC Creator | Health & Fitness Video</title>
+<meta name="description" content="UGC creator in Cheshire, UK making short-form video for health and fitness brands, plus golf and travel. Scripted, filmed and edited solo. Packs from £400.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://tomrobinsonugc.com/">
 <meta name="theme-color" content="#0A0A0A">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Tom Robinson — UGC">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Tom Robinson — UGC Creator">
-<meta property="og:description" content="Short-form video for running, golf and travel brands. Shot on real miles, real rounds and real trips.">
+<meta property="og:description" content="Short-form video for health and fitness brands. Shot on real sessions, real rounds and real trips.">
 <meta property="og:url" content="https://tomrobinsonugc.com/">
 <meta property="og:image" content="https://tomrobinsonugc.com/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Tom Robinson, UGC creator, Cheshire UK">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tom Robinson — UGC Creator">
-<meta name="twitter:description" content="Short-form video for running, golf and travel brands.">
+<meta name="twitter:description" content="Short-form video for health and fitness brands.">
 <meta name="twitter:image" content="https://tomrobinsonugc.com/assets/img/og-cover.jpg">
 
 <!-- Favicon placeholder: swap for assets/favicon.svg when you have a mark -->
@@ -363,6 +363,12 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
   font:400 .625rem/1.35 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-2)}
 .soon i{width:5px;height:5px;border-radius:50%;background:var(--red);animation:pulse 1.9s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+/* a client logo held in the middle of an empty slot, waiting on the finished film */
+.slot-in.has-logo{justify-content:flex-end}
+.slot-logo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  max-width:70%;max-height:17%;object-fit:contain;opacity:.82;
+  filter:grayscale(1) brightness(1.7);transition:opacity .3s,filter .3s}
+.vcard:hover .slot-logo,.vcard:focus-visible .slot-logo{opacity:1;filter:none}
 
 /* ---------- 02 about ---------- */
 .about-grid{display:grid;gap:clamp(24px,3.4vw,44px);margin-top:clamp(20px,2.6vw,32px)}
@@ -433,7 +439,9 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .logo:hover .go,.logo:focus-visible .go{opacity:1;transform:none}
 .logo .go svg{width:14px;height:14px}
 
-/* ---------- 07 results ---------- */
+/* ---------- results (dormant) ----------
+   The Results section is off the page until there are real metrics to put in it.
+   Its styles are kept here so switching it back on is a PROFILE + build() change only. */
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-2);
   border:1px solid var(--line-2);margin-top:clamp(20px,2.6vw,32px)}
 @media (min-width:860px){.rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -461,6 +469,23 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .pack .p{margin-top:auto;display:flex;align-items:baseline;gap:9px;padding-top:14px;border-top:1px solid var(--line)}
 .pack .p .from{font:400 var(--t-xs)/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .pack .p .amt{font:400 clamp(2rem,4.4vw,2.9rem)/.9 var(--f-display);color:var(--bone)}
+.pack{position:relative}
+.pack .flag{position:absolute;top:0;right:0;background:var(--red);color:var(--bone);
+  padding:4px 9px;font:700 var(--t-xs)/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+/* the branded-graphics tier, sitting under the packs as one more row of the same table */
+.gfx{margin-top:-1px;background:var(--ink);border:1px solid var(--line-2);
+  padding:clamp(20px,2.6vw,30px);display:grid;gap:clamp(18px,2.6vw,36px)}
+@media (min-width:800px){.gfx{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}}
+.gfx .pk{font:400 .8125rem/1 var(--f-mono);color:var(--red);letter-spacing:.1em}
+.gfx h3{font:400 clamp(1.5rem,2.6vw,2rem)/1 var(--f-display);text-transform:uppercase;margin-top:11px}
+.gfx .d{font-size:.875rem;color:var(--bone-2);line-height:1.55;margin-top:11px;max-width:54ch}
+.gfx .p{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+  padding-bottom:13px;border-bottom:1px solid var(--line)}
+.gfx .p .amt{font:400 clamp(2rem,4.4vw,2.9rem)/.9 var(--f-display);color:var(--bone)}
+.gfx .p .unit{font:400 var(--t-xs)/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.gfx .bundle{font:400 var(--t-xs)/1.5 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--bone-2);margin-top:12px}
+.gfx .listy{margin-top:16px}
 .cols2{display:grid;gap:clamp(22px,3vw,40px);margin-top:clamp(20px,2.6vw,32px)}
 @media (min-width:900px){.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .listy{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
@@ -554,12 +579,12 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);
     "name": "Tom Robinson",
     "alternateName": "@tom.runs.it",
     "jobTitle": "UGC Creator",
-    "description": "UGC creator making short-form video for running, golf and travel brands.",
+    "description": "UGC creator making short-form video for health and fitness brands, plus golf and travel.",
     "email": "mailto:tomrobinson2727@gmail.com",
     "url": "https://tomrobinsonugc.com/",
     "image": "https://tomrobinsonugc.com/assets/img/og-cover.jpg",
     "address": { "@type": "PostalAddress", "addressRegion": "Cheshire", "addressCountry": "GB" },
-    "knowsAbout": ["User-generated content", "Short-form video", "Running", "Golf", "Travel"],
+    "knowsAbout": ["User-generated content", "Short-form video", "Health and fitness", "Supplements", "Motion graphics", "Running", "Golf", "Travel"],
     "sameAs": [
       "https://www.instagram.com/tom.runs.it/",
       "https://www.tiktok.com/@tom.runs.it"
@@ -608,13 +633,14 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);
 <noscript>
   <div style="padding:32px 18px;max-width:70ch;margin:0 auto;color:#E9E5DC">
     <h1 style="font-family:Anton,sans-serif;text-transform:uppercase">Tom Robinson — UGC Creator</h1>
-    <p>Short-form video for running, golf and travel brands. Shot on real miles, real rounds
-    and real trips. Scripted, filmed and edited by one bloke from Cheshire who was going anyway.</p>
+    <p>Short-form video for health and fitness brands — supplements, kit, training. Shot on real
+    sessions by someone who was training anyway. Golf and travel on the same terms.</p>
     <p>Based in Cheshire, UK. Working with brands anywhere.</p>
     <p>Email: <a href="mailto:tomrobinson2727@gmail.com" style="color:#F0341C">tomrobinson2727@gmail.com</a></p>
     <p>Instagram and TikTok: <a href="https://www.instagram.com/tom.runs.it/" style="color:#F0341C">@tom.runs.it</a></p>
-    <p>Packages: single UGC video, three-video bundle, photo pack. Add-ons for extra hooks,
-    raw footage, paid usage rights and rush delivery.</p>
+    <p>Packages: single video £150, three-video pack £400, five-video pack £625 — all with 12 months
+    organic and paid social rights. Branded motion graphics from £75 per video. Add-ons for extra
+    hooks, extra aspect ratios, photo packs, raw footage and rush delivery.</p>
   </div>
 </noscript>
 <footer id="foot"></footer>
@@ -647,7 +673,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);
 const PROFILE = {
 
   meta: {
-    tabTitle: "Tom Robinson — UGC Creator | Running, Golf & Travel",
+    tabTitle: "Tom Robinson — UGC Creator | Health & Fitness Video",
     indexLabel: "UGC Portfolio",
     year: "2026",
     footerNote: "Built to be watched on a phone."
@@ -662,13 +688,13 @@ const PROFILE = {
     eyebrow: "Available for briefs / 2026",
     scrawlHero: "I make brands keep up",
     scrawlScroll: "Set off",
-    positioning: "Short-form video for running, golf and travel brands. Shot on real miles, real rounds and real trips. Scripted, filmed and edited by one bloke from Cheshire who was going anyway.",
-    roleLines: ["UGC Creator | Short-form Video", "Running, Golf, Travel"],
+    positioning: "Short-form video for health and fitness brands — supplements, kit, training. Shot on real sessions by someone who was training anyway. Golf and travel on the same terms.",
+    roleLines: ["UGC Creator | Short-form Video", "Health & Fitness"],
     location: "Based in Cheshire, UK",
     worldwide: "Working with brands anywhere",
     email: "tomrobinson2727@gmail.com",
     mailSubject: "UGC enquiry",
-    niches: ["Running", "Golf", "Travel"]
+    niches: ["Health & Fitness", "Supplements", "Running", "Golf", "Travel"]
   },
 
   /* Drop your files in /assets/img/ and point src at them.
@@ -704,10 +730,10 @@ const PROFILE = {
     headline: ["Make it move,", "then make it sell."],
     lede: "I was out there anyway. Might as well bring your product.",
     body: [
-      "I'm Tom. I run most mornings, I play golf off a +2 handicap, and I travel whenever the diary lets me. Somewhere along the way, filming it became the job. I make UGC for brands that want the real thing: a bloke who actually uses the kit on an actual run, round or trip. Not a studio actor holding it at arm's length.",
-      "One person, start to finish. Concept, script, shoot, edit, captions. You get the file, you get the hooks, you get it back inside the week."
+      "I'm Tom. I train most mornings, I play golf off a +2 handicap, and I travel whenever the diary lets me. Somewhere along the way, filming it became the job. Health and fitness is where most of my work sits — supplements, kit, training — and it's where I'm most useful, because I'm genuinely using the stuff. Not a studio actor holding it at arm's length.",
+      "One person, start to finish. Concept, script, shoot, edit, captions, and branded motion graphics in your own colours if you want them. You get the file, you get the hooks, you get it back inside the week."
     ],
-    interests: ["Running", "Golf", "Travel", "Kit reviews", "Unboxings", "Day in the life"],
+    interests: ["Supplements", "Kit reviews", "Training", "Unboxings", "Day in the life", "Golf", "Travel"],
     whyHead: "Why brands pick me",
     why: [
       { k: "01", t: "Native, not an advert", d: "It's shot the way the rest of the feed is shot, so people don't scroll straight past it." },
@@ -716,7 +742,7 @@ const PROFILE = {
       { k: "04", t: "Real use behind it", d: "If it chafes at mile 9, slips on a wet grip at the 14th, or falls apart at the airport, I'll find out. I only film kit I'd actually use." }
     ],
     stats: [
-      { v: "3",   l: "Niches" },
+      { v: "2",   l: "Brands worked with" },
       { v: "2",   l: "Hooks per video" },
       { v: "5–7", l: "Day turnaround" },
       { v: "1",   l: "Person, start to finish" }
@@ -733,45 +759,49 @@ const PROFILE = {
   -------------------------------------------------------------------- */
   work: [
     {
-      id: "running",
+      id: "fitness",
       num: "03",
-      nav: "Running",
-      title: "Shot on the run.",
-      titleRed: "No tripod, no crew.",
-      kicker: "Running",
-      note: "Gels, trainers, watches, race kit. Filmed mid-session, because that's where it's believed.",
+      nav: "Fitness",
+      title: "Real sessions.",
+      titleRed: "Real verdicts.",
+      kicker: "Health & Fitness",
+      note: "Supplements, kit and training — where most of my work sits. Two brand films are in the edit now. They land here the moment the final cuts are signed off.",
+      foot: "two in the edit →",
       items: [
-        { title: "5am tempo, one take", brand: "Spec shoot", tag: "Hook",       video: "", embed: "", poster: "", alt: "Running video placeholder" },
-        { title: "Gel test, mile 18",   brand: "Spec shoot", tag: "Voiceover",  video: "", embed: "", poster: "", alt: "Running video placeholder" },
-        { title: "New trainers, 10k in",brand: "Spec shoot", tag: "Testimonial",video: "", embed: "", poster: "", alt: "Running video placeholder" }
-      ]
-    },
-    {
-      id: "travel",
-      num: "04",
-      nav: "Travel",
-      title: "Same legs.",
-      titleRed: "Better backdrop.",
-      kicker: "Travel",
-      note: "Hotels, hire cars, kit bags and the 6am airport run. Content that travels as light as I do.",
-      items: [
-        { title: "Carry-on, kit only",  brand: "Spec shoot", tag: "Unboxing", video: "", embed: "", poster: "", alt: "Travel video placeholder" },
-        { title: "Race-week city run",  brand: "Spec shoot", tag: "B-roll",   video: "", embed: "", poster: "", alt: "Travel video placeholder" },
-        { title: "Hotel room session",  brand: "Spec shoot", tag: "Hook",     video: "", embed: "", poster: "", alt: "Travel video placeholder" }
+        { title: "KitBrix",  brand: "Final cut coming soon", tag: "UGC", video: "", embed: "", poster: "",
+          logo: "assets/logos/kitbrix.png",  alt: "KitBrix — video coming soon" },
+        { title: "Creayate", brand: "Final cut coming soon", tag: "UGC", video: "", embed: "", poster: "",
+          logo: "assets/logos/creayate.png", alt: "Creayate — video coming soon" }
       ]
     },
     {
       id: "golf",
-      num: "05",
+      num: "04",
       nav: "Golf",
       title: "Tee to",
       titleRed: "finish line.",
       kicker: "Golf",
-      note: "Off a +2 handicap, so the kit gets properly tested. Real rounds, real swings, honest verdicts.",
+      note: "Off a +2 handicap, so the kit gets properly tested. No golf client yet — so here's my own footage, cut and graded the way I'd cut yours.",
+      foot: "briefs welcome →",
       items: [
-        { title: "First tee nerves",    brand: "Spec shoot", tag: "Hook",       video: "", embed: "", poster: "", alt: "Golf video placeholder" },
-        { title: "Glove test, 18 holes",brand: "Spec shoot", tag: "Testimonial",video: "", embed: "", poster: "", alt: "Golf video placeholder" },
-        { title: "Range day b-roll",    brand: "Spec shoot", tag: "B-roll",     video: "", embed: "", poster: "", alt: "Golf video placeholder" }
+        { title: "Golf showreel", brand: "Own footage", tag: "Showreel",
+          video: "assets/video/showreel-golf.mp4", embed: "", poster: "assets/img/showreel-golf.jpg",
+          alt: "Golf showreel — tee shots, range work and putting, with branded motion graphics" }
+      ]
+    },
+    {
+      id: "travel",
+      num: "05",
+      nav: "Travel",
+      title: "Same legs.",
+      titleRed: "Better backdrop.",
+      kicker: "Travel",
+      note: "Hotels, airports, hire cars and whatever's out the window. No travel client yet either — same deal, my own footage, cut to show the hand.",
+      foot: "briefs welcome →",
+      items: [
+        { title: "Travel showreel", brand: "Own footage", tag: "Showreel",
+          video: "assets/video/showreel-travel.mp4", embed: "", poster: "assets/img/showreel-travel.jpg",
+          alt: "Travel showreel — stills and footage from Japan, Brazil, Georgia and more, with branded motion graphics" }
       ]
     }
   ],
@@ -780,62 +810,59 @@ const PROFILE = {
      url: optional link straight to the video you made for them. */
   brands: {
     headline: ["Good", "company."],
-    note: "No logos here yet. The first brands to hand me their kit get this row to themselves.",
+    note: "The brands who've handed me their kit so far. Both in health and fitness, both shot the same way.",
     items: [
-      { name: "Brand One",   mono: "B1", logo: "", url: "" },
-      { name: "Brand Two",   mono: "B2", logo: "", url: "" },
-      { name: "Brand Three", mono: "B3", logo: "", url: "" },
-      { name: "Brand Four",  mono: "B4", logo: "", url: "" },
-      { name: "Brand Five",  mono: "B5", logo: "", url: "" },
-      { name: "Brand Six",   mono: "B6", logo: "", url: "" }
+      { name: "KitBrix",  mono: "KB", logo: "assets/logos/kitbrix.png",  url: "" },
+      { name: "Creayate", mono: "CR", logo: "assets/logos/creayate.png", url: "https://creayate.co.uk/" }
     ],
     cta: "Your logo looks good here ↗"
-  },
-
-  results: {
-    headline: ["The split", "times."],
-    note: "No client campaigns yet. This is where they'll go. Until then, here's the spec work, and here's what I'll track on every video you buy.",
-    stats: [
-      { v: "—", l: "Hook rate", n: "Watched past 3 seconds" },
-      { v: "—", l: "Watch time" },
-      { v: "—", l: "CTR" },
-      { v: "—", l: "ROAS", n: "If you share it" }
-    ],
-    shots: [
-      { src: "", alt: "Running spec shoot", cap: "Running / Spec shoot" },
-      { src: "", alt: "Golf spec shoot",    cap: "Golf / Spec shoot" },
-      { src: "", alt: "Travel spec shoot",  cap: "Travel / Spec shoot" }
-    ]
   },
 
   rates: {
     headline: ["What it", "costs."],
     /* Prices are placeholders. Put a real number in `from` ("£150") and the FROM
        label appears automatically. Anything without a digit renders as a placeholder. */
-    note: "The packages are set, the prices are not — I'm still working them out. Tell me the brief and I'll quote you. No agency in the middle, no mystery line items, and I'm not VAT registered, so what you see is what you pay.",
+    note: "Every price below is for finished, delivered video with twelve months of organic and paid social rights already in it — not a line item I add later. No agency in the middle, and I'm not VAT registered, so what you see is what you pay.",
     packages: [
-      { k: "01", name: "Single UGC video", d: "One finished 15–60s vertical video, concept to delivery.", from: "£—" },
-      { k: "02", name: "3-video bundle",   d: "Three videos from one shoot. Different hooks, different angles. One run, one round or one trip.", from: "£—" },
-      { k: "03", name: "Photo pack",       d: "Five edited stills from the same shoot, ready for your feed and product pages.", from: "£—" }
+      { k: "01", name: "Single video",  d: "One finished 15–60s vertical video, concept to delivery. Good for testing whether this works for you.", from: "£150" },
+      { k: "02", name: "Three-video pack", d: "Three videos from one shoot. Different hooks, different angles, enough to actually run a test. Most brands start here.", from: "£400", flag: "Most popular" },
+      { k: "03", name: "Five-video pack",  d: "Five videos from one shoot. A month of content in one go, at the lowest per-video rate I do.", from: "£625" }
     ],
-    founding: "Founding brands: the first three get 20% off. You get the content cheaper, I get a case study.",
+    /* The branded-graphics tier. Rendered as its own block under the packages. */
+    graphics: {
+      k: "+ / Add to any pack",
+      name: "Branded motion graphics",
+      d: "Titles, caption bars, stat callouts, product specs and end cards — built in your colours and your type, then animated over the video and stills. Not a sticker on top: it moves with the footage. It's the difference between a clip that looks like a post and one that looks like a campaign.",
+      from: "£75",
+      unit: "per video",
+      bundle: "£250 across a five-video pack",
+      bullets: [
+        "Your palette, your type, your logo",
+        "Hook titles, caption bars and stat callouts",
+        "Product spec callouts and a branded end card",
+        "Burned in, or handed over as transparent files for your own editor"
+      ]
+    },
+    founding: "First brief with me? Take 15% off the pack price. You get it cheaper, I get a case study.",
     addonsHead: "Add-ons",
     addons: [
-      { t: "Extra hook variation", p: "TBC" },
-      { t: "Raw footage",          p: "TBC" },
-      { t: "Paid ad usage rights (30 days)", p: "TBC" },
-      { t: "Rush delivery (48 hours)", p: "TBC" }
+      { t: "Extra hook variation",          p: "£40" },
+      { t: "Extra aspect ratio (1:1 or 4:5)", p: "£30" },
+      { t: "Photo pack — 8–10 edited stills", p: "£75" },
+      { t: "Extra revision round",          p: "£40" },
+      { t: "Raw footage",                   p: "+40%" },
+      { t: "Rush delivery (48 hours)",      p: "+35%" }
     ],
-    includedHead: "What's in one UGC video",
+    includedHead: "What's in every video",
     included: [
       "Concept and script, written by me",
       "Two hook options so you can test the first three seconds",
       "One round of revisions",
       "9:16 edited delivery with burned-in captions",
       "5–7 day turnaround from your product landing",
-      "Organic usage rights on your own channels"
+      "12 months organic and paid social rights, worldwide"
     ],
-    footNote: "Longer campaigns, retainers and whitelisting priced per brief. Ask."
+    footNote: "Whitelisting, exclusivity, full buyouts and retainers are priced per brief — tell me what you need and I'll put a number on it."
   },
 
   /* Book a call.
@@ -897,17 +924,20 @@ const brush = (cls) => '<svg class="brush '+(cls||'')+'" viewBox="0 0 400 24" pr
   '<path d="M3 13.4c38-4.1 84-6.6 136-7.2 52-.6 105 .8 159 4.3 33 2.1 60 4.2 99 7.9-45-1-80-1.4-112-1.6-55-.3-107 .4-157 2.1-39 1.3-80 3.5-125 6.9z"/></svg>';
 
 /* ---------- section registry ---------- */
+/* Built from PROFILE.work, so adding or removing a video section renumbers the
+   whole page on its own — nav, rail, drawer and section headings included. */
 const SECTIONS = [
-  { id:'intro',   num:'01', nav:'Intro' },
-  { id:'about',   num:'02', nav:'About' },
-  { id:PROFILE.work[0].id, num:PROFILE.work[0].num, nav:PROFILE.work[0].nav },
-  { id:PROFILE.work[1].id, num:PROFILE.work[1].num, nav:PROFILE.work[1].nav },
-  { id:PROFILE.work[2].id, num:PROFILE.work[2].num, nav:PROFILE.work[2].nav },
-  { id:'brands',  num:'06', nav:'Brands' },
-  { id:'results', num:'07', nav:'Results' },
-  { id:'rates',   num:'08', nav:'Rates' },
-  { id:'contact', num:'09', nav:'Contact' }
-];
+  { id:'intro', num:'01', nav:'Intro' },
+  { id:'about', num:'02', nav:'About' }
+].concat(
+  PROFILE.work.map(w => ({ id:w.id, num:w.num, nav:w.nav })),
+  ['Brands','Rates','Contact'].map((nav, i) => ({
+    id:  nav.toLowerCase(),
+    num: String(3 + PROFILE.work.length + i).padStart(2,'0'),
+    nav
+  }))
+);
+const SEC = SECTIONS.reduce((m,s) => (m[s.id] = s.num, m), {});
 
 /* ---------- fragments ---------- */
 function photoBlock(p, extraClass){
@@ -1070,8 +1100,13 @@ function videoCard(item, secId, idx){
     : (item.poster
       ? '<img src="'+esc(item.poster)+'" alt="'+esc(item.alt)+'" loading="lazy" decoding="async">'
       : '<span class="sheen" aria-hidden="true"></span><span class="veil" aria-hidden="true"></span>'+
-        '<span class="slot-in"><span class="slot-ghost" aria-hidden="true">'+String(idx+1).padStart(2,'0')+'</span>'+
-        '<span class="soon"><i aria-hidden="true"></i>Coming soon</span></span>');
+        (item.logo
+          /* a client's logo held in the middle while their film is still in the edit */
+          ? '<span class="slot-in has-logo">'+
+              '<img class="slot-logo" src="'+esc(item.logo)+'" alt="'+esc(item.title)+' logo" loading="lazy" decoding="async">'+
+              '<span class="soon"><i aria-hidden="true"></i>Video coming soon</span></span>'
+          : '<span class="slot-in"><span class="slot-ghost" aria-hidden="true">'+String(idx+1).padStart(2,'0')+'</span>'+
+            '<span class="soon"><i aria-hidden="true"></i>Coming soon</span></span>'));
   return '<button type="button" class="vcard rv" data-sec="'+esc(secId)+'" data-idx="'+idx+'">'+
     '<span class="vmedia slot'+(item.video||item.poster?'':'')+'">'+media+
       '<span class="vtag">'+esc(item.tag)+'</span>'+
@@ -1082,19 +1117,26 @@ function videoCard(item, secId, idx){
 }
 
 function renderWork(w){
+  /* With only one or two cards in a section, a full-width auto-fit grid would blow
+     them up to billboard size. Cap the row instead, and let it go full width on a phone. */
+  const cap = w.items.length < 3
+    ? ' style="max-width:min(100%,'+(w.items.length * 300)+'px)"' : '';
   return '<section class="sec" id="'+esc(w.id)+'"><div class="inner">'+
     secHead(w.num, w.kicker, w.title, w.titleRed, w.note)+
-    '<div class="grid-v">'+w.items.map((it,i)=>videoCard(it,w.id,i)).join('')+'</div>'+
-    '<p class="mark rv" style="margin-top:22px;color:var(--mute)" aria-hidden="true">'+
-      (w.id==='running' ? 'tap one →' : w.id==='travel' ? 'more on request →' : 'briefs welcome →')+'</p>'+
+    '<div class="grid-v"'+cap+'>'+w.items.map((it,i)=>videoCard(it,w.id,i)).join('')+'</div>'+
+    (w.foot ? '<p class="mark rv" style="margin-top:22px;color:var(--mute)" aria-hidden="true">'+esc(w.foot)+'</p>' : '')+
   '</div></section>';
 }
 
 function renderBrands(){
   const b = PROFILE.brands;
+  /* Exactly as many columns as there are logos, up to three — so the wall never
+     shows an empty cell that reads as a missing brand. */
+  const cols = Math.min(b.items.length, 3);
+  const wall = ' style="grid-template-columns:repeat('+cols+',minmax(0,1fr));max-width:min(100%,'+(cols*340)+'px)"';
   return '<section class="sec" id="brands"><div class="inner">'+
-    secHead('06','Brands', b.headline[0], b.headline[1], b.note)+
-    '<div class="logowall rv">'+b.items.map((x,i)=>{
+    secHead(SEC.brands,'Brands', b.headline[0], b.headline[1], b.note)+
+    '<div class="logowall rv"'+wall+'>'+b.items.map((x,i)=>{
       const inner = x.logo
         ? '<img src="'+esc(x.logo)+'" alt="'+esc(x.name)+' logo">'
         : '<span class="mono" aria-hidden="true">'+esc(x.mono)+'</span>';
@@ -1107,35 +1149,37 @@ function renderBrands(){
   '</div></section>';
 }
 
-function renderResults(){
-  const r = PROFILE.results;
-  return '<section class="sec" id="results"><div class="inner">'+
-    secHead('07','Results & Analytics', r.headline[0], r.headline[1], r.note)+
-    '<div class="rgrid rv">'+r.stats.map(s=>
-      '<div class="rcard"><div class="v" data-count="'+esc(s.v)+'">'+esc(s.v)+'</div>'+
-      '<div class="l">'+esc(s.l)+'</div>'+(s.n?'<div class="n">'+esc(s.n)+'</div>':'')+'</div>').join('')+'</div>'+
-    '<div class="shots">'+r.shots.map((s,i)=>
-      '<figure class="shot rv" style="margin:0">'+
-        '<div class="box slot">'+(s.src
-          ? '<img src="'+esc(s.src)+'" alt="'+esc(s.alt)+'" loading="lazy" decoding="async">'
-          : '<span class="sheen" aria-hidden="true"></span><span class="veil" aria-hidden="true"></span>'+
-            '<span class="slot-in"><span class="slot-ghost" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+
-            '<span class="soon"><i aria-hidden="true"></i>Video coming soon</span></span>')+'</div>'+
-        '<figcaption class="cap">'+esc(s.cap)+'</figcaption>'+
-      '</figure>').join('')+'</div>'+
-  '</div></section>';
+function renderGraphics(g){
+  if (!g) return '';
+  return '<div class="gfx rv">'+
+    '<div style="min-width:0">'+
+      '<span class="pk">'+esc(g.k)+'</span>'+
+      '<h3>'+esc(g.name)+'</h3>'+
+      '<p class="d">'+esc(g.d)+'</p>'+
+    '</div>'+
+    '<div style="min-width:0">'+
+      '<div class="p">'+(/\d/.test(g.from)?'<span class="unit">From</span>':'')+
+        '<span class="amt">'+esc(g.from)+'</span>'+
+        (g.unit?'<span class="unit">'+esc(g.unit)+'</span>':'')+'</div>'+
+      (g.bundle?'<p class="bundle">'+esc(g.bundle)+'</p>':'')+
+      (g.bullets ? '<ul class="listy">'+g.bullets.map(x=>
+        '<li>'+svg('check')+'<span>'+esc(x)+'</span></li>').join('')+'</ul>' : '')+
+    '</div>'+
+  '</div>';
 }
 
 function renderRates(){
   const r = PROFILE.rates;
   return '<section class="sec" id="rates"><div class="inner">'+
-    secHead('08','Rates & Packages', r.headline[0], r.headline[1], r.note)+
+    secHead(SEC.rates,'Rates & Packages', r.headline[0], r.headline[1], r.note)+
     '<div class="rates rv">'+r.packages.map(p=>
-      '<div class="pack"><span class="pk">'+esc(p.k)+'</span><h3>'+esc(p.name)+'</h3>'+
+      '<div class="pack">'+(p.flag?'<span class="flag">'+esc(p.flag)+'</span>':'')+
+      '<span class="pk">'+esc(p.k)+'</span><h3>'+esc(p.name)+'</h3>'+
       '<p class="d">'+esc(p.d)+'</p>'+
       '<div class="p">'+(/\d/.test(p.from)?'<span class="from">From</span>':'')+
       '<span class="amt">'+esc(p.from)+'</span></div></div>').join('')+
     '</div>'+
+    renderGraphics(r.graphics)+
     (r.founding ? '<p class="lede rv" style="margin-top:18px">'+esc(r.founding)+'</p>' : '')+
     '<div class="cols2">'+
       '<div class="rv"><p class="mini-h">'+esc(r.addonsHead)+'</p><ul class="listy">'+
@@ -1175,7 +1219,7 @@ function renderContact(){
     '</div>'+
     '<div class="contact-veil" aria-hidden="true"></div>'+
     '<div class="inner">'+
-      '<p class="eyebrow rv"><span class="num">09</span><b>/</b>Contact</p>'+
+      '<p class="eyebrow rv"><span class="num">'+esc(SEC.contact)+'</span><b>/</b>Contact</p>'+
       '<h2 class="display h-sec" style="margin-top:14px">'+words(c.headline[0])+
         ' <span class="red">'+words(c.headline[1])+'</span>'+brush('red')+'</h2>'+
       '<div class="contact-grid">'+
@@ -1205,7 +1249,7 @@ function build(){
   $('#main').innerHTML =
     renderIntro() + renderAbout() +
     PROFILE.work.map(renderWork).join('') +
-    renderBrands() + renderResults() + renderRates() + renderBooking() + renderContact();
+    renderBrands() + renderRates() + renderBooking() + renderContact();
 }
 
 /* ---------- rulers ---------- */
@@ -1465,8 +1509,11 @@ function lightbox(){
         ? '<img src="'+esc(it.poster)+'" alt="'+esc(it.alt)+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
         : '<span class="sheen live" aria-hidden="true"></span><span class="veil" aria-hidden="true"></span>'+
           '<span class="slot-in" style="align-items:center;justify-content:center;text-align:center">'+
-          '<span class="slot-ghost" style="align-self:center">'+esc(it.tag)+'</span>'+
-          '<span class="soon" style="align-self:center"><i aria-hidden="true"></i>Coming soon</span></span>');
+          (it.logo
+            ? '<img class="slot-logo" src="'+esc(it.logo)+'" alt="'+esc(it.title)+' logo" style="position:static;transform:none;max-height:90px">'
+            : '<span class="slot-ghost" style="align-self:center">'+esc(it.tag)+'</span>')+
+          '<span class="soon" style="align-self:center"><i aria-hidden="true"></i>'+
+            (it.logo ? 'Video coming soon' : 'Coming soon')+'</span></span>');
     const link = (!it.video && it.embed)
       ? '<a class="btn ghost" href="'+esc(it.embed)+'" target="_blank" rel="noopener noreferrer">Watch '+svg('ne')+'</a>' : '';
     box.innerHTML =

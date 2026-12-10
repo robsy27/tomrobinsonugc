@@ -7,8 +7,10 @@ One self-contained page. All content lives in the `PROFILE` object near the top 
 index.html          the whole site
 assets/img/         hero-run.jpg, hero-golf.jpg, hero-travel.jpg   (hero panels + video posters)
                     portrait-01/02/03.jpg                          (the three portraits)
+                    showreel-golf.jpg, showreel-travel.jpg         (showreel posters)
 assets/video/       hero-golf.mp4, hero-travel.mp4                 (hero panels)
-assets/logos/       brand logos (png or svg, transparent background)
+                    showreel-golf.mp4, showreel-travel.mp4         (golf + travel showreels)
+assets/logos/       kitbrix.png, creayate.png (png or svg, white on transparent)
 originals/          untouched camera files, git-ignored
 ```
 
@@ -18,8 +20,18 @@ originals/          untouched camera files, git-ignored
 
 Open `index.html`, find `const PROFILE = {`, and edit. Save, refresh, done.
 
+### Sections, and how they are numbered
+`work:` holds the video sections — currently `fitness` (03), `golf` (04) and `travel` (05).
+Everything after them (Brands, Rates, Contact) numbers itself from however many work
+sections there are, so you can add a fourth or drop one and the nav, rail, drawer and
+section headings all renumber on their own. Just keep each block's own `num` in step.
+
+The Results section is off the page for now. Its CSS is still in `index.html` (marked
+"dormant"); to bring it back, restore a `results:` object in `PROFILE`, put `renderResults()`
+back into `build()`, and add `'Results'` to the tail list in `SECTIONS`.
+
 ### Add a video
-Find the right block in `work:` — `running`, `travel` or `golf` — and fill in a card:
+Find the right block in `work:` — `fitness`, `golf` or `travel` — and fill in a card:
 
 ```js
 { title: "5am tempo, one take",
@@ -32,7 +44,12 @@ Find the right block in `work:` — `running`, `travel` or `golf` — and fill i
 ```
 
 Leave `video`, `embed` and `poster` empty and the card shows the designed "coming soon"
-state instead — it never looks broken. Add a fourth card and the grid absorbs it.
+state instead — it never looks broken. Add a card and the grid absorbs it; a section with
+one or two cards caps its row width so they stay video-sized rather than stretching.
+
+Add a `logo:` path to an empty card and that logo sits in the middle of the slot instead of
+the ghost number — that's what the two KitBrix and Creayate cards do while their films are
+in the edit. Delete `logo` and fill in `video` + `poster` when the final cut lands.
 
 ### Add a brand logo
 In `brands.items`, set `logo` to the file and `url` to the video you made for them:
@@ -41,20 +58,25 @@ In `brands.items`, set `logo` to the file and `url` to the video you made for th
 { name: "Nike", mono: "NK", logo: "assets/logos/nike.svg", url: "https://..." }
 ```
 
-`mono` is the two-letter fallback shown while there's no logo file.
+`mono` is the two-letter fallback shown while there's no logo file. The wall draws exactly
+as many columns as there are logos, up to three, so it never shows an empty cell that reads
+as a missing brand. Logos want to be white on transparent — they're tinted to match the page.
 
 ### Change a price
 In `rates.packages`, edit `from`. Add-ons live in `rates.addons`, and the
 "what's in one UGC video" list is `rates.included`. Prices are plain strings — write
 `"£150"`, `"from £400"`, anything you like.
 
-They currently read `"£—"` and `"TBC"` as deliberate placeholders. Put a real number in
-`from` and the small "FROM" label appears above it on its own; any value without a digit
-is treated as a placeholder and the label stays hidden.
+Put a real number in `from` and the small "FROM" label appears beside it on its own; any
+value without a digit is treated as a placeholder and the label stays hidden. Add
+`flag: "Most popular"` to a package for the red corner tab.
+
+The branded motion graphics tier is `rates.graphics` — its own block under the packages,
+with `from`, `unit`, `bundle` and a `bullets` list. Set it to `null` and the block
+disappears without leaving a gap.
 
 ### Change a stat
-Two places: `about.stats` (the follower strip) and `results.stats` (the analytics cards).
-Each is `{ v, l, n }` — value, label, note. The value animates as a counter automatically,
+In `about.stats`. Each is `{ v, l, n }` — value, label, note. The value animates as a counter automatically,
 so `"3"`, `"5–7"` and `"7.8%"` all work. A value with no digits, like `"—"`, is left alone.
 
 ### Swap a portrait
@@ -97,9 +119,10 @@ qlmanage -t -s 1000 -o . clip.mov    # then save the png as the poster jpg
 ```
 
 ### Keep the claims honest
-There are no invented client numbers anywhere in the config. The Results tiles show `"—"`
-until there is something real to put in them, and the brand wall is six empty slots.
-When a campaign lands, fill in the tile value and the note that sits under it.
+There are no invented client numbers anywhere in the config. The Results section stays off
+the page until there are real metrics for it, and the brand wall only ever shows logos that
+exist. The golf and travel sections say plainly that the showreels are Tom's own footage
+rather than client work — keep that wording honest if you edit it.
 
 ---
 
@@ -181,13 +204,37 @@ need to agree.
 ## Images and video
 
 Anything in `assets/` is committed to the repository and deployed with the page, so keep
-it lean — the two hero clips are about 1.9MB each, which is the sensible ceiling. The
+it lean — the two hero clips are about 1.9MB each and the two showreels about 5MB each,
+which is roughly the sensible ceiling. The
 `originals/` folder is git-ignored, so your untouched camera files stay on your Mac and
 never reach the server.
 
+### The showreels
+
+Both are cut from Tom's own footage, 720x1280, with branded motion graphics from the
+library at `~/Motion Graphics` burned in — no filter or grade on the footage itself.
+Unlike the hero clips, **the showreels carry a music bed**, so the lightbox plays them
+unmuted. The hero panels and the card hover-previews stay muted; only the lightbox has
+sound.
+
+Music, both free for commercial use with no attribution required under the
+[Pixabay Content License](https://pixabay.com/service/license-summary/):
+
+| Reel | Track | Artist |
+|---|---|---|
+| Golf | Energetic Sport Instrumental | Sub_Clair |
+| Travel | Upbeat Inspirational | AtlasAudio |
+
+If you ever swap a reel for one without audio, nothing needs changing — the lightbox
+handles a silent file fine.
+
 ## Before you send the link to a brand
 
-- The prices read `£—` and `TBC` until you set them.
-- The Results tiles read `—` until you have campaigns to report.
-- The brand wall is six empty slots.
-- The nine video cards are placeholders; add real clips as you shoot them.
+- Prices are live: £150 / £400 / £625, plus branded graphics from £75 a video. Check you
+  still stand behind them.
+- The KitBrix and Creayate cards show their logos and "video coming soon" — swap in the
+  finished films as soon as they're signed off.
+- The golf and travel cards are showreels cut from Tom's own footage, not client work.
+- The showreels have music on them, so they play with sound in the lightbox. Worth
+  remembering before you open one in a quiet room with a client watching.
+- The Results section is off the page until there are metrics for it.
