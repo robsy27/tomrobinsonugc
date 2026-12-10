@@ -8,9 +8,11 @@ index.html          the whole site
 assets/img/         hero-run.jpg, hero-golf.jpg, hero-travel.jpg   (hero panels + video posters)
                     portrait-01/02/03.jpg                          (the three portraits)
                     showreel-golf.jpg, showreel-travel.jpg         (showreel posters)
+                    still-golf-1/2.jpg, still-travel-1/2.jpg       (the stills beside each showreel)
 assets/video/       hero-golf.mp4, hero-travel.mp4                 (hero panels)
                     showreel-golf.mp4, showreel-travel.mp4         (golf + travel showreels)
-assets/logos/       kitbrix.png, creayate.png (png or svg, white on transparent)
+assets/logos/       kitbrix.png (white on transparent)
+                    creayate.png (the sachet plus their wordmark - see "Brand marks")
 originals/          untouched camera files, git-ignored
 ```
 
@@ -44,8 +46,26 @@ Find the right block in `work:` — `fitness`, `golf` or `travel` — and fill i
 ```
 
 Leave `video`, `embed` and `poster` empty and the card shows the designed "coming soon"
-state instead — it never looks broken. Add a card and the grid absorbs it; a section with
-one or two cards caps its row width so they stay video-sized rather than stretching.
+state instead — it never looks broken.
+
+### What fills the rest of the row
+
+A 9:16 card can't fill a desktop line on its own: stretched that wide it would be taller
+than the screen. So each work section's row is **cards, then an optional column of stills,
+then a panel** that takes whatever width is left. Both extras are optional and live in the
+same `work:` block:
+
+```js
+panel: { k: "Golf briefs", h: "What I'd shoot for you.", d: "One or two sentences.",
+         bullets: ["Line one", "Line two"] },     // the section's foot line goes under it
+stills: [ { src: "assets/img/still-golf-1.jpg", label: "Mid-round", alt: "..." },
+          { src: "assets/img/still-golf-2.jpg", label: "Range work", alt: "..." } ]
+```
+
+The stills column holds exactly two, stacked, and stretches to match the card's height, so
+crop them square-ish. Drop `stills` or `panel` and the row just closes up around what's
+left — the grid counts the tiles itself. Below 1040px the whole thing stacks two-up with
+the panel full width underneath.
 
 Add a `logo:` path to an empty card and that logo sits in the middle of the slot instead of
 the ghost number — that's what the two KitBrix and Creayate cards do while their films are
@@ -58,8 +78,21 @@ In `brands.items`, set `logo` to the file and `url` to the video you made for th
 { name: "Nike", mono: "NK", logo: "assets/logos/nike.svg", url: "https://..." }
 ```
 
+Set `product: true` on a brand whose mark is a photograph rather than flat artwork, and the
+tile dims it instead of bleaching it the way a white wordmark can take.
+
+`brands.socials` sits alongside `items` and holds platform tiles — Instagram today. They use
+the same wall but name the handle under the glyph instead of wearing a brand label, so nobody
+reads one as a client. Each needs `icon`, `handle`, `label` and `url`.
+
+### Brand marks
+
+KitBrix supply a white wordmark. Creayate have no flat logo, so `creayate.png` was built from
+their own assets: their sachet cut out of its product shot, beside the `CREAYATE.` wordmark
+lifted off their bottle. If they ever send a real logo, drop it in and delete `product: true`.
+
 `mono` is the two-letter fallback shown while there's no logo file. The wall draws exactly
-as many columns as there are logos, up to three, so it never shows an empty cell that reads
+as many columns as there are tiles, so it never shows an empty cell that reads
 as a missing brand. Logos want to be white on transparent — they're tinted to match the page.
 
 ### Change a price

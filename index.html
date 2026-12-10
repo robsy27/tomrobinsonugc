@@ -365,9 +365,16 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
 /* a client logo held in the middle of an empty slot, waiting on the finished film */
 .slot-in.has-logo{justify-content:flex-end}
-.slot-logo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
-  max-width:70%;max-height:17%;object-fit:contain;opacity:.82;
-  filter:grayscale(1) brightness(1.7);transition:opacity .3s,filter .3s}
+/* `.vmedia img` sets inset:0 / width:100% / height:100% for the poster frame, and it
+   outranks a bare `.slot-logo` (0,1,1 beats 0,1,0). That is what pinned the logo to
+   the top-left corner: `left`/`top` computed to 0 while the translate still ran.
+   Matching the specificity puts it back in the middle of the square. */
+.vmedia img.slot-logo{inset:auto;left:50%;top:46%;width:auto;height:auto;
+  max-width:64%;max-height:24%;object-fit:contain;opacity:.82;
+  transform:translate(-50%,-50%);filter:grayscale(1) brightness(1.7);
+  transition:opacity .3s,filter .3s}
+/* a product shot standing in for a flat logo gets dimmed, not blown out */
+.vmedia img.slot-logo.is-product{max-height:48%;filter:grayscale(1) brightness(1.06)}
 .vcard:hover .slot-logo,.vcard:focus-visible .slot-logo{opacity:1;filter:none}
 
 /* ---------- 02 about ---------- */
@@ -419,17 +426,52 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .vmeta .t{font:700 .9375rem/1.25 var(--f-body)}
 .vmeta .b{font:400 var(--t-xs)/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 
+/* ---------- 03-05 work rows ----------
+   One or two portrait cards cannot fill a desktop line on their own: stretched to
+   the full width a 9:16 card becomes taller than the viewport. So the line carries
+   the cards, a column of stills, and a panel that takes up whatever is left. */
+.wrow{display:grid;gap:clamp(10px,1.7vw,20px);margin-top:clamp(20px,2.6vw,32px);
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.wrow>.wpanel{grid-column:1/-1}
+@media (min-width:1040px){
+  .wrow{grid-template-columns:repeat(var(--tiles,2),minmax(0,262px)) minmax(300px,1fr)}
+  .wrow>.wpanel{grid-column:auto}
+}
+.wstills{display:grid;gap:clamp(10px,1.7vw,20px);grid-template-rows:repeat(2,minmax(0,1fr))}
+.wstill{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);
+  background:var(--ink-3);min-height:150px;
+  transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.wstill:hover{border-color:var(--red);transform:translateY(-5px)}
+.wstill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.wstill:hover img{transform:scale(1.045)}
+.wstill .sl{position:absolute;z-index:2;left:0;bottom:0;background:var(--ink);padding:5px 9px;
+  font:400 var(--t-xs)/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wpanel{background:var(--ink);border:1px solid var(--line-2);
+  padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column}
+.wpanel .pk{font:400 .8125rem/1 var(--f-mono);color:var(--red);letter-spacing:.1em}
+.wpanel h3{font:400 clamp(1.3rem,2.3vw,1.9rem)/1.02 var(--f-display);text-transform:uppercase;margin-top:11px}
+.wpanel .d{font-size:.875rem;color:var(--bone-2);line-height:1.55;margin-top:11px;max-width:52ch}
+.wpanel .wfoot{margin-top:auto;padding-top:20px}
+
 /* ---------- 06 brands ---------- */
 .logowall{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line-2);
   grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(20px,2.6vw,32px)}
-@media (min-width:700px){.logowall{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1400px){.logowall{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:700px){.logowall{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}}
+/* An odd number of tiles would leave a hole in the two-up phone grid, and an empty
+   cell in this wall reads as a brand that is missing. The last one spans instead. */
+@media (max-width:699px){.logowall .span2{grid-column:1/-1;aspect-ratio:5/2}}
 .logo{position:relative;background:var(--ink);aspect-ratio:3/2;display:grid;place-items:center;
   overflow:hidden;transition:background .3s}
 .logo:hover{background:var(--ink-3)}
 .logo img{max-width:62%;max-height:52%;object-fit:contain;filter:grayscale(1) brightness(1.7);
   opacity:.72;transition:opacity .3s,filter .3s}
 .logo:hover img{opacity:1;filter:none}
+/* Creayate have no flat logo, so their tile carries the sachet plus their wordmark.
+   A photograph cannot take the brightness lift a white wordmark can. */
+.logo img.is-product{max-width:74%;max-height:calc(100% - 52px);
+  filter:grayscale(1) brightness(1.06)}
+.logo:hover img.is-product{filter:none}
 .logo .mono{font:400 clamp(1.6rem,3.4vw,2.4rem)/1 var(--f-display);color:rgba(233,229,220,.2);
   letter-spacing:.06em;transition:color .3s}
 .logo:hover .mono{color:var(--red)}
@@ -438,6 +480,13 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .logo .go{position:absolute;right:9px;top:9px;opacity:0;transform:translateY(4px);transition:.3s;color:var(--red)}
 .logo:hover .go,.logo:focus-visible .go{opacity:1;transform:none}
 .logo .go svg{width:14px;height:14px}
+/* Instagram is a platform, not a client, so the tile names the handle under the
+   glyph rather than wearing a brand name in the corner like the others. */
+.logo.social .sin{display:grid;justify-items:center;gap:11px;color:var(--bone-2);transition:color .3s}
+.logo.social:hover .sin{color:var(--red)}
+.logo.social .sin svg{width:34px;height:34px}
+.logo.social .sh{font:400 var(--t-xs)/1 var(--f-mono);letter-spacing:.14em;color:var(--bone-2);transition:color .3s}
+.logo.social:hover .sh{color:var(--bone)}
 
 /* ---------- results (dormant) ----------
    The Results section is off the page until there are real metrics to put in it.
@@ -767,11 +816,23 @@ const PROFILE = {
       kicker: "Health & Fitness",
       note: "Supplements, kit and training — where most of my work sits. Two brand films are in the edit now. They land here the moment the final cuts are signed off.",
       foot: "two in the edit →",
+      /* panel: fills the rest of the desktop line beside the cards. */
+      panel: {
+        k: "How it runs",
+        h: "Brief to delivery.",
+        d: "Same shape every time, whether it's one video or a five-pack.",
+        bullets: [
+          "You send the product and a one-line brief",
+          "I script it and shoot it on a session I was doing anyway",
+          "First cut back inside the week, with two hook options",
+          "One round of revisions, then the files are yours"
+        ]
+      },
       items: [
         { title: "KitBrix",  brand: "Final cut coming soon", tag: "UGC", video: "", embed: "", poster: "",
           logo: "assets/logos/kitbrix.png",  alt: "KitBrix — video coming soon" },
         { title: "Creayate", brand: "Final cut coming soon", tag: "UGC", video: "", embed: "", poster: "",
-          logo: "assets/logos/creayate.png", alt: "Creayate — video coming soon" }
+          logo: "assets/logos/creayate.png", product: true, alt: "Creayate — video coming soon" }
       ]
     },
     {
@@ -783,6 +844,24 @@ const PROFILE = {
       kicker: "Golf",
       note: "Off a +2 handicap, so the kit gets properly tested. No golf client yet — so here's my own footage, cut and graded the way I'd cut yours.",
       foot: "briefs welcome →",
+      panel: {
+        k: "Golf briefs",
+        h: "What I'd shoot for you.",
+        d: "Off a +2 handicap, so kit gets judged where it actually gets used — not on a mat under studio lights.",
+        bullets: [
+          "Club, ball and glove reviews after real rounds",
+          "Launch monitor numbers and gapping tests",
+          "Course days, practice sessions and range work",
+          "Apparel in the weather it was built for"
+        ]
+      },
+      /* stills: frames from Tom's own golf footage, since there are no golf photos. */
+      stills: [
+        { src: "assets/img/still-golf-1.jpg", label: "Mid-round",
+          alt: "Tom Robinson at the finish of a swing on a tree-lined fairway" },
+        { src: "assets/img/still-golf-2.jpg", label: "Range work",
+          alt: "Tom Robinson following through on a driving range with the Alps behind" }
+      ],
       items: [
         { title: "Golf showreel", brand: "Own footage", tag: "Showreel",
           video: "assets/video/showreel-golf.mp4", embed: "", poster: "assets/img/showreel-golf.jpg",
@@ -798,6 +877,23 @@ const PROFILE = {
       kicker: "Travel",
       note: "Hotels, airports, hire cars and whatever's out the window. No travel client yet either — same deal, my own footage, cut to show the hand.",
       foot: "briefs welcome →",
+      panel: {
+        k: "Travel briefs",
+        h: "What I'd shoot for you.",
+        d: "Hand luggage only, no crew, no studio. Filmed while actually getting somewhere, which is the only way it looks real.",
+        bullets: [
+          "Hotel and stay walkthroughs, arrival to checkout",
+          "Luggage and kit tested across a full travel day",
+          "Destination films and city guides",
+          "Airport, transfer and on-the-move content"
+        ]
+      },
+      stills: [
+        { src: "assets/img/still-travel-1.jpg", label: "Coast",
+          alt: "Tom Robinson on a seafront above clear turquoise water" },
+        { src: "assets/img/still-travel-2.jpg", label: "High ground",
+          alt: "Tom Robinson on a ridge above a wide green valley under a broken sky" }
+      ],
       items: [
         { title: "Travel showreel", brand: "Own footage", tag: "Showreel",
           video: "assets/video/showreel-travel.mp4", embed: "", poster: "assets/img/showreel-travel.jpg",
@@ -810,10 +906,16 @@ const PROFILE = {
      url: optional link straight to the video you made for them. */
   brands: {
     headline: ["Good", "company."],
-    note: "The brands who've handed me their kit so far. Both in health and fitness, both shot the same way.",
+    note: "The brands who've handed me their kit so far — both in health and fitness, both shot the same way. The rest of the work lives on Instagram.",
     items: [
       { name: "KitBrix",  mono: "KB", logo: "assets/logos/kitbrix.png",  url: "" },
-      { name: "Creayate", mono: "CR", logo: "assets/logos/creayate.png", url: "https://creayate.co.uk/" }
+      { name: "Creayate", mono: "CR", logo: "assets/logos/creayate.png", product: true, url: "https://creayate.co.uk/" }
+    ],
+    /* socials: platform tiles, not clients. They sit in the same wall so the row
+       fills the line, but they name the handle instead of wearing a brand label. */
+    socials: [
+      { icon: "instagram", handle: "@tom.runs.it", label: "Instagram",
+        url: "https://www.instagram.com/tom.runs.it/" }
     ],
     cta: "Your logo looks good here ↗"
   },
@@ -1103,7 +1205,7 @@ function videoCard(item, secId, idx){
         (item.logo
           /* a client's logo held in the middle while their film is still in the edit */
           ? '<span class="slot-in has-logo">'+
-              '<img class="slot-logo" src="'+esc(item.logo)+'" alt="'+esc(item.title)+' logo" loading="lazy" decoding="async">'+
+              '<img class="slot-logo'+(item.product?' is-product':'')+'" src="'+esc(item.logo)+'" alt="'+esc(item.title)+' logo" loading="lazy" decoding="async">'+
               '<span class="soon"><i aria-hidden="true"></i>Video coming soon</span></span>'
           : '<span class="slot-in"><span class="slot-ghost" aria-hidden="true">'+String(idx+1).padStart(2,'0')+'</span>'+
             '<span class="soon"><i aria-hidden="true"></i>Coming soon</span></span>'));
@@ -1117,34 +1219,63 @@ function videoCard(item, secId, idx){
 }
 
 function renderWork(w){
-  /* With only one or two cards in a section, a full-width auto-fit grid would blow
-     them up to billboard size. Cap the row instead, and let it go full width on a phone. */
-  const cap = w.items.length < 3
-    ? ' style="max-width:min(100%,'+(w.items.length * 300)+'px)"' : '';
+  /* A section with one or two portrait cards used to cap its row and leave the rest
+     of the line empty. Now the line is: the cards, an optional column of stills, and
+     a panel that takes the remaining width. --tiles tells the grid how many fixed
+     columns sit before the panel, so adding a card still works without touching CSS. */
+  const stills = w.stills ? '<div class="wstills rv">'+w.stills.map(st=>
+      '<figure class="wstill"><img src="'+esc(st.src)+'" alt="'+esc(st.alt)+'" loading="lazy" decoding="async">'+
+      '<figcaption class="sl">'+esc(st.label)+'</figcaption></figure>').join('')+'</div>' : '';
+  const p = w.panel;
+  const panel = p ? '<aside class="wpanel rv">'+
+      '<span class="pk">'+esc(p.k)+'</span><h3>'+esc(p.h)+'</h3>'+
+      '<p class="d">'+esc(p.d)+'</p>'+
+      '<ul class="listy">'+p.bullets.map(x=>'<li>'+svg('check')+'<span>'+esc(x)+'</span></li>').join('')+'</ul>'+
+      (w.foot ? '<p class="mark red wfoot" aria-hidden="true">'+esc(w.foot)+'</p>' : '')+
+    '</aside>' : '';
+  const tiles = w.items.length + (w.stills ? 1 : 0);
   return '<section class="sec" id="'+esc(w.id)+'"><div class="inner">'+
     secHead(w.num, w.kicker, w.title, w.titleRed, w.note)+
-    '<div class="grid-v"'+cap+'>'+w.items.map((it,i)=>videoCard(it,w.id,i)).join('')+'</div>'+
-    (w.foot ? '<p class="mark rv" style="margin-top:22px;color:var(--mute)" aria-hidden="true">'+esc(w.foot)+'</p>' : '')+
+    '<div class="wrow" style="--tiles:'+tiles+'">'+
+      w.items.map((it,i)=>videoCard(it,w.id,i)).join('')+stills+panel+
+    '</div>'+
   '</div></section>';
+}
+
+/* Stitches the wall's tiles together and, when there is an odd one out, lets the
+   last tile span the full width on a phone so the two-up grid has no hole in it. */
+function tileRow(){
+  const tiles = [].concat.apply([], Array.prototype.slice.call(arguments));
+  if (tiles.length % 2) {
+    const i = tiles.length - 1;
+    tiles[i] = tiles[i].replace('class="logo', 'class="span2 logo');
+  }
+  return tiles.join('');
 }
 
 function renderBrands(){
   const b = PROFILE.brands;
-  /* Exactly as many columns as there are logos, up to three — so the wall never
-     shows an empty cell that reads as a missing brand. */
-  const cols = Math.min(b.items.length, 3);
-  const wall = ' style="grid-template-columns:repeat('+cols+',minmax(0,1fr));max-width:min(100%,'+(cols*340)+'px)"';
+  /* Exactly as many desktop columns as there are tiles, so the wall fills its line
+     and never shows an empty cell that reads as a missing brand. */
+  const socials = b.socials || [];
+  const wall = ' style="--cols:'+(b.items.length + socials.length)+'"';
   return '<section class="sec" id="brands"><div class="inner">'+
     secHead(SEC.brands,'Brands', b.headline[0], b.headline[1], b.note)+
-    '<div class="logowall rv"'+wall+'>'+b.items.map((x,i)=>{
+    '<div class="logowall rv"'+wall+'>'+tileRow(b.items.map((x,i)=>{
       const inner = x.logo
-        ? '<img src="'+esc(x.logo)+'" alt="'+esc(x.name)+' logo">'
+        ? '<img class="'+(x.product?'is-product':'')+'" src="'+esc(x.logo)+'" alt="'+esc(x.name)+' logo">'
         : '<span class="mono" aria-hidden="true">'+esc(x.mono)+'</span>';
       const cap = '<span class="cap">'+(x.logo?esc(x.name):'Slot '+String(i+1).padStart(2,'0'))+'</span>';
       return x.url
         ? '<a class="logo" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.name)+' — watch the video (opens in a new tab)">'+inner+cap+'<span class="go">'+svg('ne')+'</span></a>'
         : '<div class="logo" role="img" aria-label="'+esc(x.name)+' — logo slot, coming soon">'+inner+cap+'</div>';
-    }).join('')+'</div>'+
+    }), socials.map(sx=>
+      /* A platform, not a client: the handle sits under the glyph so nobody reads
+         this tile as another brand Tom has worked with. */
+      '<a class="logo social" href="'+esc(sx.url)+'" target="_blank" rel="noopener noreferrer" '+
+        'aria-label="'+esc(sx.label)+' — '+esc(sx.handle)+' (opens in a new tab)">'+
+        '<span class="sin">'+svg(sx.icon)+'<span class="sh">'+esc(sx.handle)+'</span></span>'+
+        '<span class="go">'+svg('ne')+'</span></a>'))+'</div>'+
     '<p class="mark red rv" style="margin-top:22px">'+esc(b.cta)+'</p>'+
   '</div></section>';
 }
