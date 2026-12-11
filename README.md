@@ -10,7 +10,7 @@ assets/img/         hero-run.jpg, hero-golf.jpg, hero-travel.jpg   (hero panels 
                     showreel-golf.jpg, showreel-travel.jpg         (showreel posters)
                     still-golf-sim/-2.jpg, still-travel-1/2.jpg    (the stills beside each showreel)
 assets/video/       hero-golf-2.mp4, hero-travel-2.mp4             (hero panels)
-                    showreel-golf.mp4, showreel-travel.mp4         (golf + travel showreels)
+                    showreel-golf-2.mp4, showreel-travel-2.mp4     (golf + travel showreels)
 assets/logos/       kitbrix.png (white on transparent)
                     creayate-sachet-2.png (the sachet plus their wordmark - see "Brand marks")
 originals/          untouched camera files, git-ignored
