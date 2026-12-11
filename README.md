@@ -9,7 +9,7 @@ assets/img/         hero-run.jpg, hero-golf.jpg, hero-travel.jpg   (hero panels 
                     portrait-01/02/03.jpg                          (the three portraits)
                     showreel-golf.jpg, showreel-travel.jpg         (showreel posters)
                     still-golf-1/2.jpg, still-travel-1/2.jpg       (the stills beside each showreel)
-assets/video/       hero-golf.mp4, hero-travel.mp4                 (hero panels)
+assets/video/       hero-golf-2.mp4, hero-travel-2.mp4             (hero panels)
                     showreel-golf.mp4, showreel-travel.mp4         (golf + travel showreels)
 assets/logos/       kitbrix.png (white on transparent)
                     creayate-sachet.png (the sachet plus their wordmark - see "Brand marks")
@@ -129,7 +129,7 @@ The three panels behind your name live in `heroMedia`. Each is either an image o
 looping video, and they always split the width equally:
 
 ```js
-{ kind: "video", label: "Golf", src: "assets/video/hero-golf.mp4",
+{ kind: "video", label: "Golf", src: "assets/video/hero-golf-2.mp4",
   poster: "assets/img/hero-golf.jpg", alt: "..." }
 ```
 

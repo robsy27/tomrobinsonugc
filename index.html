@@ -50,7 +50,7 @@
   --ink-3:#171513;
   --bone:#E9E5DC;
   --bone-2:rgba(233,229,220,.62);
-  --mute:#6E6A64;
+  --mute:#7c7871;
   --line:rgba(233,229,220,.12);
   --line-2:rgba(233,229,220,.06);
   --red:#F0341C;
@@ -266,6 +266,12 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .mark{font-family:var(--f-mark);text-transform:uppercase;font-size:clamp(.95rem,2.4vw,1.45rem);
   line-height:1.15;letter-spacing:.01em}
 .mark.red{color:var(--red)}
+/* A linked mark looks exactly as the line always did. The nudge on hover picks up
+   the arrow it already ends with, so the affordance reads without new furniture. */
+.mark-link{display:inline-flex;align-items:center;min-height:44px;align-self:start;
+  text-decoration:none;
+  transition:opacity .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.mark-link:hover,.mark-link:focus-visible{opacity:.82;transform:translateX(4px)}
 .conf{font:400 .625rem/1 var(--f-mono);letter-spacing:.1em;color:var(--red);
   border:1px solid var(--red-dim);padding:2px 5px;vertical-align:2px;white-space:nowrap}
 
@@ -775,10 +781,10 @@ const PROFILE = {
   heroMedia: [
     { kind: "image", label: "Run",    src: "assets/img/hero-run.jpg", focus: "50% 35%",
       alt: "Tom Robinson racing, number 794 on his vest" },
-    { kind: "video", label: "Golf",   src: "assets/video/hero-golf.mp4", poster: "assets/img/hero-golf.jpg",
+    { kind: "video", label: "Golf",   src: "assets/video/hero-golf-2.mp4", poster: "assets/img/hero-golf.jpg",
       focus: "46% 50%",
       alt: "Tom Robinson driving off the tee with the Alps behind" },
-    { kind: "video", label: "Travel", src: "assets/video/hero-travel.mp4", poster: "assets/img/hero-travel.jpg",
+    { kind: "video", label: "Travel", src: "assets/video/hero-travel-2.mp4", poster: "assets/img/hero-travel.jpg",
       focus: "26% 40%",
       alt: "Tom Robinson on a balcony above the Lauterbrunnen valley, Switzerland" }
   ],
@@ -828,7 +834,7 @@ const PROFILE = {
       titleRed: "Real verdicts.",
       kicker: "Health & Fitness",
       note: "Supplements, kit and training — where most of my work sits. Two brand films are in the edit now. They land here the moment the final cuts are signed off.",
-      foot: "two in the edit →",
+      foot: "get yours in the edit →",
       /* panel: fills the rest of the desktop line beside the cards. */
       panel: {
         k: "How it runs",
@@ -977,7 +983,10 @@ const PROFILE = {
       "5–7 day turnaround from your product landing",
       "12 months organic and paid social rights, worldwide"
     ],
-    footNote: "Whitelisting, exclusivity, full buyouts and retainers are priced per brief — tell me what you need and I'll put a number on it."
+    footNote: "Whitelisting, exclusivity, full buyouts and retainers are priced per brief — tell me what you need and I'll put a number on it.",
+    /* The prices are where a brand makes up its mind, so the next step belongs here
+       rather than another screen further down. */
+    cta: "Put a number on yours →"
   },
 
   /* Book a call.
@@ -1231,6 +1240,18 @@ function videoCard(item, secId, idx){
   '</button>';
 }
 
+/* The red arrow lines have always looked like buttons — brand red, display face,
+   trailing arrow — sitting exactly where someone has finished reading and is most
+   likely to act. They were plain paragraphs. Now they go to the booking page, and
+   fall back to inert text if the booking URL is ever cleared, rather than leaving
+   a dead anchor behind. */
+function bookLink(cls, text){
+  const bk = PROFILE.booking;
+  if (!bk || !bk.url) return '<p class="'+cls+'" aria-hidden="true">'+esc(text)+'</p>';
+  return '<a class="'+cls+' mark-link" href="'+esc(bk.url)+'" target="_blank" rel="noopener noreferrer">'+
+    esc(text)+'</a>';
+}
+
 function renderWork(w){
   /* A section with one or two portrait cards used to cap its row and leave the rest
      of the line empty. Now the line is: the cards, an optional column of stills, and
@@ -1244,7 +1265,7 @@ function renderWork(w){
       '<span class="pk">'+esc(p.k)+'</span><h3>'+esc(p.h)+'</h3>'+
       '<p class="d">'+esc(p.d)+'</p>'+
       '<ul class="listy">'+p.bullets.map(x=>'<li>'+svg('check')+'<span>'+esc(x)+'</span></li>').join('')+'</ul>'+
-      (w.foot ? '<p class="mark red wfoot" aria-hidden="true">'+esc(w.foot)+'</p>' : '')+
+      (w.foot ? bookLink('mark red wfoot', w.foot) : '')+
     '</aside>' : '';
   const tiles = w.items.length + (w.stills ? 1 : 0);
   return '<section class="sec" id="'+esc(w.id)+'"><div class="inner">'+
@@ -1334,6 +1355,8 @@ function renderRates(){
       '</ul></div>'+
     '</div>'+
     '<p class="body rv" style="margin-top:22px">'+esc(r.footNote)+'</p>'+
+    /* the point someone decides is the point they need somewhere to click */
+    (r.cta ? '<div class="rv" style="margin-top:20px">'+bookLink('mark red', r.cta)+'</div>' : '')+
   '</div></section>';
 }
 
