@@ -539,7 +539,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .pack .flag{position:absolute;top:0;right:0;background:var(--red);color:var(--bone);
   padding:4px 9px;font:700 var(--t-xs)/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
 /* the branded-graphics tier, sitting under the packs as one more row of the same table */
-.gfx{margin-top:-1px;background:var(--ink);border:1px solid var(--line-2);
+.gfx{margin-top:-1px;
   padding:clamp(20px,2.6vw,30px);display:grid;gap:clamp(18px,2.6vw,36px)}
 @media (min-width:800px){.gfx{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}}
 .gfx .pk{font:400 .8125rem/1 var(--f-mono);color:var(--red);letter-spacing:.1em}
@@ -560,6 +560,71 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .listy svg{width:15px;height:15px;color:var(--red);flex:none;margin-top:3px}
 .listy .pls{font:700 .8125rem/1.5 var(--f-mono);color:var(--red)}
 .mini-h{font:700 var(--t-xs)/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+
+
+/* ---------- glass, glow, and the orbiting edge marker ----------
+   On a near-black page a backdrop blur has nothing to blur: everything behind these
+   panels is flat colour. What actually reads as glass here is layered translucency —
+   a soft fill, a lit top edge, and a hairline border — so that is what these use. */
+
+/* The travelling marker is a narrow arc of a conic gradient, masked down to the
+   1px border itself. Animating the gradient's own angle (rather than rotating the
+   element) keeps the arc glued to the edge on rectangles as well as squares.
+   Every card shares one duration and no delay, so they all run in step. */
+@property --orb{syntax:"<angle>";initial-value:0deg;inherits:false}
+
+.vcard,.wstill,.logo,.pack,.wpanel,.gfx{position:relative}
+.vcard::before,.wstill::before,.logo::before,.pack::before,.wpanel::before,.gfx::before{
+  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;padding:1px;
+  background:conic-gradient(from var(--orb) at 50% 50%,
+    transparent 0turn .885turn,
+    var(--orb-c,rgba(233,229,220,.92)) .93turn,
+    transparent .975turn 1turn);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  opacity:.55;transition:opacity .35s ease;
+  animation:orbspin 9s linear infinite}
+@keyframes orbspin{to{--orb:360deg}}
+.vcard:hover::before,.wstill:hover::before,.logo:hover::before,
+.pack:hover::before,.wpanel:hover::before{opacity:1}
+
+/* the glass itself: a lit top edge and a breath of fill over whatever the card has */
+.vcard,.wstill,.logo,.pack,.wpanel{
+  box-shadow:inset 0 1px 0 rgba(233,229,220,.06)}
+.pack,.wpanel{background-image:linear-gradient(180deg,rgba(233,229,220,.035),rgba(233,229,220,.008))}
+.logo{background-image:linear-gradient(180deg,rgba(233,229,220,.05),rgba(233,229,220,.012))}
+.logo:hover{box-shadow:inset 0 1px 0 rgba(233,229,220,.12),0 0 26px rgba(233,229,220,.06)}
+.pack:hover,.wpanel:hover{box-shadow:inset 0 1px 0 rgba(233,229,220,.1),0 0 28px rgba(233,229,220,.05)}
+
+/* ---------- 07b the motion graphics block ----------
+   This is the one service nobody else on a shortlist is offering, so it is the one
+   panel on the page allowed to glow. Red is carried as a tint and a corner mark
+   rather than a solid fill, because the booking band two screens down is solid red
+   and two full red blocks would fight each other. */
+.gfx{
+  background:
+    /* Eased back from a heavier tint: at .065 the red kicker measured 4.49:1 against
+       its own panel, a hair under the 4.5 AA needs. The glow and the border carry the
+       emphasis instead, and the 6-point shift in the fill is not visible. */
+    radial-gradient(135% 155% at 1% 0%, rgba(240,52,28,.16), rgba(240,52,28,.05) 45%, rgba(240,52,28,.012) 76%),
+    linear-gradient(180deg, rgba(240,52,28,.04), rgba(240,52,28,.01)),
+    var(--ink);
+  border:1px solid rgba(240,52,28,.36);
+  animation:gfxglow 4.8s ease-in-out infinite}
+.gfx::before{--orb-c:rgba(240,52,28,.95);opacity:.85}
+.gfx:hover::before{opacity:1}
+@keyframes gfxglow{
+  0%,100%{box-shadow:0 0 24px rgba(240,52,28,.14),inset 0 1px 0 rgba(255,255,255,.07)}
+  50%    {box-shadow:0 0 46px rgba(240,52,28,.30),inset 0 1px 0 rgba(255,255,255,.11)}
+}
+/* the red square: a corner mark, pinned clear of the copy */
+.gfx::after{content:"+";position:absolute;z-index:6;top:0;right:0;width:46px;height:46px;
+  background:var(--red);color:#0A0A0A;display:grid;place-items:center;
+  font:700 19px/1 var(--f-mono);
+  box-shadow:0 0 22px rgba(240,52,28,.5)}
+@media (max-width:559px){.gfx::after{width:38px;height:38px;font-size:16px}}
 
 /* ---------- booking band ---------- */
 .band{position:relative;z-index:2;background:var(--red);color:#0A0A0A}
@@ -633,6 +698,10 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);
   .rv,.rv-hero,.rv-w > *{opacity:1!important;transform:none!important}
   .brush{clip-path:inset(0 0 0 0)!important}
   .slot .sheen,.drift-row,.soon i{animation:none!important}
+  /* the marker parks instead of circling; the glow stays */
+  .vcard::before,.wstill::before,.logo::before,.pack::before,.wpanel::before,
+  .gfx::before,.gfx{animation:none!important}
+  .gfx{box-shadow:0 0 32px rgba(240,52,28,.22),inset 0 1px 0 rgba(255,255,255,.09)!important}
   /* keep the glow, drop the pulse */
   .book-sq{animation:none!important;box-shadow:0 0 0 2px rgba(240,52,28,.3),0 0 26px rgba(240,52,28,.5)!important}
 }
@@ -851,7 +920,7 @@ const PROFILE = {
         { title: "KitBrix",  brand: "Final cut coming soon", tag: "UGC", video: "", embed: "", poster: "",
           logo: "assets/logos/kitbrix.png",  alt: "KitBrix — video coming soon" },
         { title: "Creayate", brand: "Final cut coming soon", tag: "UGC", video: "", embed: "", poster: "",
-          logo: "assets/logos/creayate-sachet.png", product: true, alt: "Creayate — video coming soon" }
+          logo: "assets/logos/creayate-sachet-2.png", product: true, alt: "Creayate — video coming soon" }
       ]
     },
     {
@@ -876,8 +945,10 @@ const PROFILE = {
       },
       /* stills: frames from Tom's own golf footage, since there are no golf photos. */
       stills: [
-        { src: "assets/img/still-golf-1.jpg", label: "Mid-round",
-          alt: "Tom Robinson at the finish of a swing on a tree-lined fairway" },
+        /* Deliberately not another tee shot: the showreel poster already is one.
+           This one also backs up the launch-monitor line in the panel. */
+        { src: "assets/img/still-golf-sim.jpg", label: "Launch monitor",
+          alt: "Tom Robinson mid-swing in a golf simulator bay, ball and club data on the screen behind" },
         { src: "assets/img/still-golf-2.jpg", label: "Range work",
           alt: "Tom Robinson following through on a driving range with the Alps behind" }
       ],
@@ -928,7 +999,7 @@ const PROFILE = {
     note: "The brands who've handed me their kit so far — both in health and fitness, both shot the same way. The rest of the work lives on Instagram.",
     items: [
       { name: "KitBrix",  mono: "KB", logo: "assets/logos/kitbrix.png",  url: "" },
-      { name: "Creayate", mono: "CR", logo: "assets/logos/creayate-sachet.png", product: true, url: "https://creayate.co.uk/" }
+      { name: "Creayate", mono: "CR", logo: "assets/logos/creayate-sachet-2.png", product: true, url: "https://creayate.co.uk/" }
     ],
     /* socials: platform tiles, not clients. They sit in the same wall so the row
        fills the line, but they name the handle instead of wearing a brand label. */

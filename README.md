@@ -8,11 +8,11 @@ index.html          the whole site
 assets/img/         hero-run.jpg, hero-golf.jpg, hero-travel.jpg   (hero panels + video posters)
                     portrait-01/02/03.jpg                          (the three portraits)
                     showreel-golf.jpg, showreel-travel.jpg         (showreel posters)
-                    still-golf-1/2.jpg, still-travel-1/2.jpg       (the stills beside each showreel)
+                    still-golf-sim/-2.jpg, still-travel-1/2.jpg    (the stills beside each showreel)
 assets/video/       hero-golf-2.mp4, hero-travel-2.mp4             (hero panels)
                     showreel-golf.mp4, showreel-travel.mp4         (golf + travel showreels)
 assets/logos/       kitbrix.png (white on transparent)
-                    creayate-sachet.png (the sachet plus their wordmark - see "Brand marks")
+                    creayate-sachet-2.png (the sachet plus their wordmark - see "Brand marks")
 originals/          untouched camera files, git-ignored
 ```
 
@@ -58,7 +58,7 @@ same `work:` block:
 ```js
 panel: { k: "Golf briefs", h: "What I'd shoot for you.", d: "One or two sentences.",
          bullets: ["Line one", "Line two"] },     // the section's foot line goes under it
-stills: [ { src: "assets/img/still-golf-1.jpg", label: "Mid-round", alt: "..." },
+stills: [ { src: "assets/img/still-golf-sim.jpg", label: "Launch monitor", alt: "..." },
           { src: "assets/img/still-golf-2.jpg", label: "Range work", alt: "..." } ]
 ```
 
@@ -87,7 +87,7 @@ reads one as a client. Each needs `icon`, `handle`, `label` and `url`.
 
 ### Brand marks
 
-KitBrix supply a white wordmark. Creayate have no flat logo, so `creayate-sachet.png` was built from
+KitBrix supply a white wordmark. Creayate have no flat logo, so `creayate-sachet-2.png` was built from
 their own assets: their sachet cut out of its product shot, beside the `CREAYATE.` wordmark
 lifted off their bottle. If they ever send a real logo, drop it in and delete `product: true`.
 
@@ -249,7 +249,7 @@ file at the same path does not reach anyone who has already seen the page** — 
 the old image for a year, and no amount of refreshing fixes it. It bit us once already:
 the Creayate mark was replaced in place and kept showing the old "C".
 
-When you change an asset, give it a new filename (`creayate-sachet.png`, `hero-run-2.jpg`)
+When you change an asset, give it a new filename (`creayate-sachet-2.png`, `hero-run-2.jpg`)
 and update the path in `PROFILE`. New file, new URL, everyone sees it immediately. Adding
 a brand-new asset is fine as it is — only replacement needs the rename.
 
