@@ -12,7 +12,7 @@ assets/img/         hero-run.jpg, hero-golf.jpg, hero-travel.jpg   (hero panels 
 assets/video/       hero-golf.mp4, hero-travel.mp4                 (hero panels)
                     showreel-golf.mp4, showreel-travel.mp4         (golf + travel showreels)
 assets/logos/       kitbrix.png (white on transparent)
-                    creayate.png (the sachet plus their wordmark - see "Brand marks")
+                    creayate-sachet.png (the sachet plus their wordmark - see "Brand marks")
 originals/          untouched camera files, git-ignored
 ```
 
@@ -87,7 +87,7 @@ reads one as a client. Each needs `icon`, `handle`, `label` and `url`.
 
 ### Brand marks
 
-KitBrix supply a white wordmark. Creayate have no flat logo, so `creayate.png` was built from
+KitBrix supply a white wordmark. Creayate have no flat logo, so `creayate-sachet.png` was built from
 their own assets: their sachet cut out of its product shot, beside the `CREAYATE.` wordmark
 lifted off their bottle. If they ever send a real logo, drop it in and delete `product: true`.
 
@@ -235,6 +235,23 @@ If you change the title or description, change them in the `<head>` *and* in
 need to agree.
 
 ## Images and video
+
+### Replacing an asset: rename it
+
+Hostinger serves everything under `assets/` with this header:
+
+```
+cache-control: public, max-age=31536000, immutable
+```
+
+A year, and `immutable` means browsers are told never to re-check. So **overwriting a
+file at the same path does not reach anyone who has already seen the page** — they keep
+the old image for a year, and no amount of refreshing fixes it. It bit us once already:
+the Creayate mark was replaced in place and kept showing the old "C".
+
+When you change an asset, give it a new filename (`creayate-sachet.png`, `hero-run-2.jpg`)
+and update the path in `PROFILE`. New file, new URL, everyone sees it immediately. Adding
+a brand-new asset is fine as it is — only replacement needs the rename.
 
 Anything in `assets/` is committed to the repository and deployed with the page, so keep
 it lean — the two hero clips are about 1.9MB each and the two showreels about 5MB each,
