@@ -8,12 +8,14 @@ index.html          the whole site
 assets/img/         hero-run.jpg, hero-golf.jpg, hero-travel.jpg   (hero panels + video posters)
                     portrait-01/02/03.jpg                          (the three portraits)
                     showreel-golf.jpg, showreel-travel.jpg         (showreel posters)
+                    kitbrix-hero.jpg, creayate.jpg                 (client film posters)
                     still-golf-sim/-2.jpg, still-travel-1/2.jpg    (the stills beside each showreel)
 assets/video/       hero-golf-2.mp4, hero-travel-2.mp4             (hero panels)
                     showreel-golf-2.mp4, showreel-travel-2.mp4     (golf + travel showreels)
+                    kitbrix-hero.mp4, creayate.mp4                 (the two client films)
 assets/logos/       kitbrix.png (white on transparent)
                     creayate-sachet-2.png (the sachet plus their wordmark - see "Brand marks")
-originals/          untouched camera files, git-ignored
+originals/          untouched camera files and delivered masters, git-ignored
 ```
 
 ---
@@ -288,3 +290,16 @@ handles a silent file fine.
 - The showreels have music on them, so they play with sound in the lightbox. Worth
   remembering before you open one in a quiet room with a client watching.
 - The Results section is off the page until there are metrics for it.
+
+### Client films
+
+`kitbrix-hero.mp4` and `creayate.mp4` are the delivered brand films, re-encoded
+for the web from the masters in `originals/`: 1080x1920 down to 720x1280 at CRF 23,
+audio to 128k AAC. That takes 49 MB and 97 MB down to about 10.5 MB each, at the
+same bitrate the showreels already use. Keep the masters out of `assets/` — they
+are what gets deployed, and a 97 MB file in there is a 97 MB upload on every push.
+
+Each poster is that film's own end card — the frame where the client's own mark is
+largest — rather than frame one. The cards sit at 262px on desktop and 165px on a
+phone, so a poster has to carry the brand at thumbnail size; a mid-film frame of a
+kitchen does not. Check any replacement at those two widths before shipping it.

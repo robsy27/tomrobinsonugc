@@ -902,7 +902,7 @@ const PROFILE = {
       title: "Real sessions.",
       titleRed: "Real verdicts.",
       kicker: "Health & Fitness",
-      note: "Supplements, kit and training — where most of my work sits. Two brand films are in the edit now. They land here the moment the final cuts are signed off.",
+      note: "Supplements, kit and training — where most of my work sits. Both films below were scripted, shot and cut by me, on sessions I was doing anyway.",
       foot: "get yours in the edit →",
       /* panel: fills the rest of the desktop line beside the cards. */
       panel: {
@@ -917,10 +917,16 @@ const PROFILE = {
         ]
       },
       items: [
-        { title: "KitBrix",  brand: "Final cut coming soon", tag: "UGC", video: "", embed: "", poster: "",
-          logo: "assets/logos/kitbrix.png",  alt: "KitBrix — video coming soon" },
-        { title: "Creayate", brand: "Final cut coming soon", tag: "UGC", video: "", embed: "", poster: "",
-          logo: "assets/logos/creayate-sachet-2.png", product: true, alt: "Creayate — video coming soon" }
+        /* Posters are each film's own end card, so the card carries the client's
+           mark at a glance rather than a frame that could be anyone's kitchen. */
+        { title: "KitBrix",  brand: "Hero bag", tag: "UGC",
+          video: "assets/video/kitbrix-hero.mp4", poster: "assets/img/kitbrix-hero.jpg", embed: "",
+          alt: "The KitBrix Hero bag packed on a table, KITBRIX HERO across the frame" },
+        /* one short word, so the meta line matches KitBrix's and the two cards
+           stay the same height on a phone */
+        { title: "Creayate", brand: "Creatine", tag: "UGC",
+          video: "assets/video/creayate.mp4", poster: "assets/img/creayate.jpg", embed: "",
+          alt: "A Creayate sachet standing against a full glass of the drink in the sun" }
       ]
     },
     {
@@ -1372,7 +1378,7 @@ function renderBrands(){
         : '<span class="mono" aria-hidden="true">'+esc(x.mono)+'</span>';
       const cap = '<span class="cap">'+(x.logo?esc(x.name):'Slot '+String(i+1).padStart(2,'0'))+'</span>';
       return x.url
-        ? '<a class="logo" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.name)+' — watch the video (opens in a new tab)">'+inner+cap+'<span class="go">'+svg('ne')+'</span></a>'
+        ? '<a class="logo" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(x.name)+' — visit their site (opens in a new tab)">'+inner+cap+'<span class="go">'+svg('ne')+'</span></a>'
         : '<div class="logo" role="img" aria-label="'+esc(x.name)+' — logo slot, coming soon">'+inner+cap+'</div>';
     }), socials.map(sx=>
       /* A platform, not a client: the handle sits under the glyph so nobody reads
