@@ -11,7 +11,7 @@ assets/img/         hero-run.jpg, hero-golf.jpg, hero-travel.jpg   (hero panels 
                     kitbrix-hero.jpg, creayate.jpg                 (client film posters)
                     still-golf-sim/-2.jpg, still-travel-1/2.jpg    (the stills beside each showreel)
 assets/video/       hero-golf-2.mp4, hero-travel-2.mp4             (hero panels)
-                    showreel-golf-2.mp4, showreel-travel-2.mp4     (golf + travel showreels)
+                    showreel-golf-3.mp4, showreel-travel-3.mp4     (golf + travel showreels)
                     kitbrix-hero.mp4, creayate.mp4                 (the two client films)
 assets/logos/       kitbrix.png (white on transparent)
                     creayate-sachet-2.png (the sachet plus their wordmark - see "Brand marks")
@@ -303,3 +303,17 @@ Each poster is that film's own end card — the frame where the client's own mar
 largest — rather than frame one. The cards sit at 262px on desktop and 165px on a
 phone, so a poster has to carry the brand at thumbnail size; a mid-film frame of a
 kitchen does not. Check any replacement at those two widths before shipping it.
+
+### Loudness
+
+All four films are levelled against each other. The two client films arrived at
+about -14.6 LUFS, which is the usual social/streaming level; the showreels were
+built quieter, at about -19.8, and a 5 LU step between them was audible when a
+visitor played one after the other. The showreels now sit at -17.0, which closes
+most of that gap while keeping them a touch under the client films - they are
+music beds, not voiceover.
+
+The gain was applied with a plain `volume` filter and the video stream copied, so
+the picture is bit-identical and the end fade keeps its shape. Peaks land near
+-3 dBFS, so nothing needed limiting. If you re-cut a showreel, measure it with
+`ffmpeg -i FILE -af ebur128=peak=true -f null -` and match -17.
